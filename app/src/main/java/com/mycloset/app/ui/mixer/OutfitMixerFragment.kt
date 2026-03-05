@@ -36,11 +36,11 @@ class OutfitMixerFragment : Fragment() {
 
     private fun setupObservers() {
         viewModel.outfit.observe(viewLifecycleOwner) { outfit ->
-            // ── Base (Top Layer) ──────────────────────────────────────────────
+            // ── Base (Bottoms) ──────────────────────────────────────────────
             if (outfit.baseItem != null) {
                 binding.cardBase.visibility = View.VISIBLE
                 binding.tvBaseItemName.text = outfit.baseItem.name
-                binding.tvBaseItemSubtitle.text = outfit.baseItem.type
+                binding.tvBaseItemSubtitle.text = "From your ${outfit.baseItem.category} collection"
                 Glide.with(this)
                     .load(outfit.baseItem.imagePath)
                     .centerCrop()
@@ -50,11 +50,11 @@ class OutfitMixerFragment : Fragment() {
                 binding.cardBase.visibility = View.GONE
             }
 
-            // ── Outer layer ───────────────────────────────────────────────────
+            // ── Outer (Top Layer) ───────────────────────────────────────────────────
             if (outfit.outerItem != null) {
                 binding.cardOuter.visibility = View.VISIBLE
                 binding.tvOuterItemName.text = outfit.outerItem.name
-                binding.tvOuterItemSubtitle.text = outfit.outerItem.type
+                binding.tvOuterItemSubtitle.text = "From your ${outfit.outerItem.category} collection"
                 Glide.with(this)
                     .load(outfit.outerItem.imagePath)
                     .centerCrop()
@@ -64,22 +64,21 @@ class OutfitMixerFragment : Fragment() {
                 binding.cardOuter.visibility = View.GONE
             }
 
-            // ── Accessory ─────────────────────────────────────────────────────
-            if (outfit.accessoryItem != null) {
-                binding.cardAccessory.visibility = View.VISIBLE
-                binding.tvAccessoryItemName.text = outfit.accessoryItem.name
-                binding.tvAccessoryItemSubtitle.text = outfit.accessoryItem.type
+            // ── Shoes (Footwear) ─────────────────────────────────────────────────────
+            if (outfit.shoesItem != null) {
+                binding.cardShoes.visibility = View.VISIBLE
+                binding.tvShoesItemName.text = outfit.shoesItem.name
+                binding.tvShoesItemSubtitle.text = "Classic style" // Or dynamic based on category
                 Glide.with(this)
-                    .load(outfit.accessoryItem.imagePath)
+                    .load(outfit.shoesItem.imagePath)
                     .centerCrop()
                     .placeholder(R.drawable.ic_placeholder)
-                    .into(binding.ivAccessoryItem)
+                    .into(binding.ivShoesItem)
             } else {
-                binding.cardAccessory.visibility = View.GONE
+                binding.cardShoes.visibility = View.GONE
             }
 
             binding.tvEmptyMixer.visibility = if (outfit.isEmpty) View.VISIBLE else View.GONE
-            binding.scrollContent.visibility = if (outfit.isEmpty) View.GONE else View.VISIBLE
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
@@ -102,13 +101,22 @@ class OutfitMixerFragment : Fragment() {
             applyLockTint(binding.btnLockOuter, locked)
         }
 
-        binding.btnLockAccessory.setOnClickListener {
-            val locked = viewModel.toggleLockAccessory()
-            applyLockTint(binding.btnLockAccessory, locked)
+        binding.btnLockShoes.setOnClickListener {
+            val locked = viewModel.toggleLockShoes()
+            applyLockTint(binding.btnLockShoes, locked)
         }
 
         binding.btnSaveOutfit.setOnClickListener {
-            Toast.makeText(requireContext(), "Outfit saved! ✨", Toast.LENGTH_SHORT).show()
+            if (viewModel.outfit.value?.isEmpty == true) {
+                Toast.makeText(requireContext(), "Nothing to save yet!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            
+            viewModel.saveOutfit {
+                activity?.runOnUiThread {
+                    Toast.makeText(requireContext(), "Outfit saved to your Closet! ✨", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
 
         binding.btnShareOutfit.setOnClickListener {

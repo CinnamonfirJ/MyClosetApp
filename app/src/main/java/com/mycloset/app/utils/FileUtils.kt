@@ -34,4 +34,13 @@ object FileUtils {
             e.printStackTrace()
         }
     }
+
+    fun createImageFile(context: Context): File {
+        val storageDir = context.getExternalFilesDir(android.os.Environment.DIRECTORY_PICTURES)
+        return File.createTempFile(
+            "JPEG_${System.currentTimeMillis()}_",
+            ".jpg",
+            storageDir
+        )
+    }
 }

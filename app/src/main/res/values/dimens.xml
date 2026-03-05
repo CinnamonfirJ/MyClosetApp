@@ -2,4 +2,16 @@
 <resources>
     <dimen name="m3_list_item_leading_icon_size">56dp</dimen>
     <dimen name="m3_icon_button_icon_size">24dp</dimen>
+    
+    <!-- Corner Radii -->
+    <dimen name="corner_radius_small">8dp</dimen>
+    <dimen name="corner_radius_medium">16dp</dimen>
+    <dimen name="corner_radius_large">24dp</dimen>
+    <dimen name="corner_radius_extra_large">32dp</dimen>
+    
+    <!-- Spacing -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">16dp</dimen>
+    <dimen name="spacing_large">24dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
 </resources>

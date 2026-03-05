@@ -3,7 +3,11 @@
     <item
         android:id="@+id/wardrobeFragment"
         android:icon="@android:drawable/ic_menu_gallery"
-        android:title="Wardrobe" />
+        android:title="Closet" />
+    <item
+        android:id="@+id/outfitsFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Outfits" />
     <item
         android:id="@+id/outfitMixerFragment"
         android:icon="@android:drawable/ic_menu_view"

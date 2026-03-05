@@ -53,6 +53,20 @@ class WardrobeFragment : Fragment() {
         binding.rvWardrobe.layoutManager = gridLayoutManager
         binding.rvWardrobe.adapter = adapter
         binding.rvWardrobe.setHasFixedSize(false)
+
+        binding.toolbar.setOnMenuItemClickListener { menuItem ->
+            when (menuItem.itemId) {
+                R.id.action_search -> {
+                    // TODO: Implement search
+                    true
+                }
+                R.id.action_profile_circle -> {
+                    findNavController().navigate(R.id.profileFragment)
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     private fun observeItems() {

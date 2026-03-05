@@ -28,6 +28,12 @@
         tools:layout="@layout/fragment_outfit_mixer" />
 
     <fragment
+        android:id="@+id/outfitsFragment"
+        android:name="com.mycloset.app.ui.outfits.SavedOutfitsFragment"
+        android:label="Saved Outfits"
+        tools:layout="@layout/fragment_outfits" />
+
+    <fragment
         android:id="@+id/profileFragment"
         android:name="com.mycloset.app.ui.profile.ProfileFragment"
         android:label="Profile"

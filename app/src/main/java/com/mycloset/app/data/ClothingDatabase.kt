@@ -6,8 +6,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [ClothingItem::class],
-    version = 1,
+    entities = [ClothingItem::class, Outfit::class],
+    version = 2,
     exportSchema = false
 )
 abstract class ClothingDatabase : RoomDatabase() {
@@ -24,7 +24,9 @@ abstract class ClothingDatabase : RoomDatabase() {
                     context.applicationContext,
                     ClothingDatabase::class.java,
                     "clothing_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

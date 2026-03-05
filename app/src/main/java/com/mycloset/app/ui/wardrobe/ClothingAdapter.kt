@@ -97,7 +97,10 @@ class ClothingAdapter(
                 .error(R.drawable.ic_placeholder)
                 .into(binding.ivClothingImage)
 
-            binding.btnDeleteItem.setOnClickListener { onDeleteClick(item) }
+            binding.root.setOnLongClickListener {
+                onDeleteClick(item)
+                true
+            }
         }
     }
 }
