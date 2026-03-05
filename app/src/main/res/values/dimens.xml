@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="m3_list_item_leading_icon_size">56dp</dimen>
+    <dimen name="m3_icon_button_icon_size">24dp</dimen>
+</resources>

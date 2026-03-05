@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvEmptyMixer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add some items to start mixing!"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Base Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <ImageView android:id="@+id/ivBaseItem" android:layout_width="100dp" android:layout_height="100dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvBaseItemName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:id="@+id/tvBaseItemSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/btnLockBase" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@android:drawable/ic_lock_lock" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Outer Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOuter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <ImageView android:id="@+id/ivOuterItem" android:layout_width="100dp" android:layout_height="100dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvOuterItemName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:id="@+id/tvOuterItemSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/btnLockOuter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@android:drawable/ic_lock_lock" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Accessory Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardAccessory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <ImageView android:id="@+id/ivAccessoryItem" android:layout_width="100dp" android:layout_height="100dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvAccessoryItemName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:id="@+id/tvAccessoryItemSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/btnLockAccessory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@android:drawable/ic_lock_lock" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnPickForMe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mix It Up!" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/btnSaveOutfit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Save" />
+        <Button android:id="@+id/btnShareOutfit" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Share" />
+    </LinearLayout>
+
+</LinearLayout>
